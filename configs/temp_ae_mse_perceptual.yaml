@@ -1,0 +1,33 @@
+anomaly_eval:
+  threshold_percentile: 95
+data:
+  anomaly:
+    aug_severity: 3
+    ratio: 0.5
+  batch_size: 64
+  crop_mode: center
+  data_root: C:/Users/kdksg/Documents/AI implement LAB/Optical Pattern Embedding for
+    Automotive Lamp Anomaly Detection/data/Vehicle-Light-Signal-Dataset-master/taillights
+  dataset_name: ''
+  image_size:
+  - 64
+  - 64
+  num_workers: 4
+  subset_size: 2000
+experiment_name: taillights_ae_v1
+model:
+  base_channels: 32
+  embedding_dim: 64
+  input_channels: 3
+  layers: 4
+  type: ae
+output_dir: results/taillights/ablation/ae_mse_perceptual
+train:
+  epochs: 3
+  learning_rate: 0.001
+  loss: mse+perceptual
+  save_interval: 5
+  scheduler_gamma: 0.5
+  scheduler_step_size: 15
+  seed: 42
+  weight_decay: 1e-5

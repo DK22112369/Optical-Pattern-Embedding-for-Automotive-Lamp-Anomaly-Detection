@@ -1,0 +1,8 @@
+torch
+torchvision
+opencv-python
+pyyaml
+tqdm
+matplotlib
+scikit-learn
+ultralytics

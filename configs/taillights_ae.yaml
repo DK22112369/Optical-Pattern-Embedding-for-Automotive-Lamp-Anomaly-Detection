@@ -1,0 +1,34 @@
+experiment_name: "taillights_ae_v1"
+output_dir: "results/taillights"
+
+data:
+  data_root: "C:/Users/kdksg/Documents/AI implement LAB/Optical Pattern Embedding for Automotive Lamp Anomaly Detection/data/Vehicle-Light-Signal-Dataset-master/taillights"
+  dataset_name: "" # Root is already specific
+  image_size: [64, 64] # Matches the data
+  batch_size: 64
+  num_workers: 4
+  crop_mode: "center" 
+  
+  # Synthetic Anomaly Settings
+  anomaly:
+    ratio: 0.5
+    aug_severity: 3
+
+model:
+  embedding_dim: 64
+  input_channels: 3
+  base_channels: 32
+  layers: 4 # Matches 64x64 -> 4x4 bottleneck
+
+train:
+  epochs: 50
+  learning_rate: 0.001
+  weight_decay: 1e-5
+  scheduler_step_size: 15
+  scheduler_gamma: 0.5
+  loss: "mse"
+  save_interval: 5
+  seed: 42
+
+anomaly_eval:
+  threshold_percentile: 95

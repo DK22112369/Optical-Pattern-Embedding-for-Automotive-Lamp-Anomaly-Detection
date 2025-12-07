@@ -1,0 +1,37 @@
+experiment_name: "ae_baseline_v1"
+output_dir: "results"
+
+data:
+  data_root: "C:/Users/kdksg/Documents/AI implement LAB/Optical Pattern Embedding for Automotive Lamp Anomaly Detection/data"
+  image_size: [128, 128]  # H, W
+  batch_size: 32
+  num_workers: 4
+  crop_mode: "rule_based"  # Options: "rule_based", "detector"
+  # Rule-based crop settings
+  crop_rule:
+    method: "bottom_center" # or "brightness_threshold"
+    fraction: 0.5 # Take bottom 50%
+  # Detector settings (if crop_mode is "detector")
+  detector:
+    model_name: "yolov8n.pt" # Will be downloaded automatically by ultralytics if not present
+    conf_threshold: 0.25
+    classes: [2, 3, 5, 7] # COCO classes: car, motorcycle, bus, truck (adjust as needed)
+
+model:
+  embedding_dim: 64
+  input_channels: 3
+  base_channels: 32
+  layers: 4 # Number of downsampling layers
+
+train:
+  epochs: 50
+  learning_rate: 0.001
+  weight_decay: 1e-5
+  scheduler_step_size: 15
+  scheduler_gamma: 0.5
+  loss: "mse" # Options: "mse", "weighted_mse", "ssim"
+  save_interval: 5
+  seed: 42
+
+anomaly:
+  threshold_percentile: 95 # Use 95th percentile of normal reconstruction error as threshold
